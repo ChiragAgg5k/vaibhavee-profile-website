@@ -12,7 +12,7 @@ const umamiWebsiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID
 const siteUrl = 'https://vaibhaveesingh.com/'
 const siteTitle = 'Vaibhavee Singh — AI Engineer Portfolio'
 const siteDescription =
-  'Portfolio of Vaibhavee Singh, AI engineering intern at Blinkit and former Scopely intern, building production LLM systems, ML tooling, and security research.'
+  'Vaibhavee Singh is an AI engineer working on LLM systems that hold up in production. Previously at Blinkit and Scopely, published with IEEE.'
 const previewImage = `${siteUrl}assets/vaibhavee.jpeg`
 const personSchema = {
   '@context': 'https://schema.org',
@@ -20,16 +20,12 @@ const personSchema = {
   name: 'Vaibhavee Singh',
   url: siteUrl,
   image: previewImage,
-  jobTitle: 'AI Engineering Intern',
+  jobTitle: 'AI Engineer',
   description: siteDescription,
   email: 'mailto:vaibhaveesingh89@gmail.com',
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'Bennett University',
-  },
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Blinkit',
   },
   sameAs: [
     'https://github.com/Vaibhavee89',
@@ -52,6 +48,7 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width,initial-scale=1' },
       { title: siteTitle },
       { name: 'description', content: siteDescription },
+      { name: 'theme-color', content: '#f9a3c0' },
       { name: 'robots', content: 'index,follow' },
       { name: 'author', content: 'Vaibhavee Singh' },
       {
@@ -77,12 +74,6 @@ export const Route = createRootRoute({
     links: [
       { rel: 'canonical', href: siteUrl },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-      {
-        rel: 'preload',
-        as: 'image',
-        href: '/assets/vaibhavee.webp',
-        type: 'image/webp',
-      },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
         rel: 'preconnect',
@@ -91,14 +82,14 @@ export const Route = createRootRoute({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;900&display=swap',
       },
       { rel: 'stylesheet', href: appCss },
     ],
     scripts: [
       {
-        // Inline theme boot — prevents FOUC when a user previously chose "ink".
-        children: `(function(){try{var t=localStorage.getItem('vs-theme');if(t==='ink')document.documentElement.dataset.themeBoot='ink';}catch(e){}})();`,
+        // Hidden entrance states only apply once scripts are known to run.
+        children: `document.documentElement.classList.add('js')`,
       },
       {
         type: 'application/ld+json',
@@ -121,11 +112,11 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
-      <body data-screen-label="Portfolio">
+      <body>
         {children}
         <Scripts />
       </body>

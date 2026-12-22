@@ -1,20 +1,11 @@
 # Vaibhavee Singh — Portfolio
 
 Personal portfolio site for Vaibhavee Singh (AI Engineering, ML Research, SWE),
-built as a notebook/magazine-styled single page.
+built around the line "holds up at 3 a.m."
 
-**Live:** https://vaibhavee.appwrite.network/
+**Live:** https://vaibhaveesingh.com/
 
-<table>
-  <tr>
-    <td><img src="docs/screenshot.png" alt="Light theme" /></td>
-    <td><img src="docs/screenshot-dark.png" alt="Ink (dark) theme" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Paper (light)</sub></td>
-    <td align="center"><sub>Ink (dark)</sub></td>
-  </tr>
-</table>
+![Homepage](docs/screenshot.png)
 
 ## Stack
 
@@ -25,17 +16,14 @@ built as a notebook/magazine-styled single page.
 
 ## Sections
 
-- **Masthead** — name, role, lede, meta, quick links, portrait
-- **About** — narrative copy, side metadata, signature
-- **Work** — collapsible timeline of roles (Blinkit, Scopely, CDAC, CIMFR, IEEE WiE)
-- **Projects** — filterable grid; flagship card features the NETRA confusion-matrix art
-- **Writing** — peer-reviewed papers and book chapters
-- **Toolbelt** — stack breakdown
-- **Quote** — testimonial
-- **Contact** — email, social links, footer
+- **Hero**: the headline changes ink where the day field meets the night field
+- **About**: background, portrait, what she's looking for
+- **AgentFlight**: pick a fault rate and compare the published benchmark results
+- **Energy Forecast Desk**: walkthrough video and findings
+- **Projects**, **Experience**, **Testimonial**, **Papers**, **Tools**, **Contact**
 
-A floating tweaks panel (theme · accent · headline · density) ships with the site
-for live restyling.
+Benchmark figures come from `docs/results.md` in the
+[AgentFlight](https://github.com/Vaibhavee89/AgentFlight) repository.
 
 ## Develop
 
@@ -69,12 +57,13 @@ Deployment is handled by Appwrite Sites. Configuration lives in
 
 ```
 src/
-  components/    # Section components (Masthead, Work, Projects, …)
+  components/    # Section components (Hero, AgentFlight, Projects, …)
+  hooks/         # Scroll reveal
   routes/        # TanStack Router file-based routes
   styles.css     # All site styles (single sheet, layered breakpoints)
   router.ts
 public/
-  assets/        # Portrait, company logos
+  assets/        # Portrait, project screenshots and video
 docs/
   screenshot.png # README hero shot
 ```

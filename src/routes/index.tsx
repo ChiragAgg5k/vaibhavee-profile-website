@@ -1,36 +1,39 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { TopBar } from '../components/TopBar'
-import { Masthead } from '../components/Masthead'
-import { Ticker } from '../components/Ticker'
 import { About } from '../components/About'
-import { Work } from '../components/Work'
-import { Projects } from '../components/Projects'
-import { Publications } from '../components/Publications'
-import { Toolbelt } from '../components/Toolbelt'
-import { Quote } from '../components/Quote'
+import { AgentFlight } from '../components/AgentFlight'
 import { Contact } from '../components/Contact'
-import { TweaksPanel } from '../components/TweaksPanel'
-import { SmoothScroll } from '../components/SmoothScroll'
+import { EnergyDesk } from '../components/EnergyDesk'
+import { Experience } from '../components/Experience'
+import { Header } from '../components/Header'
+import { Hero } from '../components/Hero'
+import { Papers } from '../components/Papers'
+import { Projects } from '../components/Projects'
+import { Testimonial } from '../components/Testimonial'
+import { Tools } from '../components/Tools'
+import { useReveal } from '../hooks/useReveal'
 
 export const Route = createFileRoute('/')({
   component: Portfolio,
 })
 
 function Portfolio() {
+  useReveal()
+
   return (
     <>
-      <TopBar />
-      <Masthead />
-      <Ticker />
-      <About />
-      <Work />
-      <Projects />
-      <Publications />
-      <Toolbelt />
-      <Quote />
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <AgentFlight />
+        <EnergyDesk />
+        <Projects />
+        <Experience />
+        <Testimonial />
+        <Papers />
+        <Tools />
+      </main>
       <Contact />
-      <TweaksPanel />
-      <SmoothScroll />
     </>
   )
 }
