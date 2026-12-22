@@ -10,9 +10,9 @@ export const Route = createFileRoute('/privacy')({
         content: 'What vaibhaveesingh.com records about visitors.',
       },
       { property: 'og:title', content: 'Privacy, Vaibhavee Singh' },
-      { property: 'og:url', content: `${PROFILE.url}privacy` },
+      { property: 'og:url', content: `${PROFILE.url}privacy/` },
     ],
-    links: [{ rel: 'canonical', href: `${PROFILE.url}privacy` }],
+    links: [{ rel: 'canonical', href: `${PROFILE.url}privacy/` }],
   }),
   component: Privacy,
 })

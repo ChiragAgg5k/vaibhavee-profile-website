@@ -29,7 +29,7 @@ Browsers with WebMCP can call get_profile, list_experience, search_projects and 
 
 - [Full profile in Markdown](${PROFILE.url}index.md): experience, projects, publications and contact
 - [Homepage](${PROFILE.url}): the same content with screenshots and photos
-- [Privacy](${PROFILE.url}privacy): what the site records about visitors
+- [Privacy](${PROFILE.url}privacy/): what the site records about visitors
 
 ## Projects
 
