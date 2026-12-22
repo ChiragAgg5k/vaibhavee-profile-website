@@ -8,7 +8,6 @@ import {
 import appCss from '../styles.css?url'
 import { NotFound } from '../components/NotFound'
 
-const umamiWebsiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID
 const siteUrl = 'https://vaibhaveesingh.com/'
 const siteTitle = 'Vaibhavee Singh, AI engineer'
 const siteDescription =
@@ -100,15 +99,6 @@ export const Route = createRootRoute({
         type: 'application/ld+json',
         children: JSON.stringify(personSchema),
       },
-      ...(umamiWebsiteId
-        ? [
-            {
-              defer: true,
-              src: 'https://cloud.umami.is/script.js',
-              'data-website-id': umamiWebsiteId,
-            },
-          ]
-        : []),
     ],
   }),
   notFoundComponent: NotFound,
