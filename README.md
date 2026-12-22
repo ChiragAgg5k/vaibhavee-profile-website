@@ -1,7 +1,6 @@
 # Vaibhavee Singh — Portfolio
 
-Personal portfolio site for Vaibhavee Singh (AI Engineering, ML Research, SWE),
-built around the line "holds up at 3 a.m."
+Personal portfolio site for Vaibhavee Singh (AI engineer).
 
 **Live:** https://vaibhaveesingh.com/
 
@@ -16,14 +15,8 @@ built around the line "holds up at 3 a.m."
 
 ## Sections
 
-- **Hero**: the headline changes ink where the day field meets the night field
-- **About**: background, portrait, what she's looking for
-- **AgentFlight**: pick a fault rate and compare the published benchmark results
-- **Energy Forecast Desk**: walkthrough video and findings
-- **Projects**, **Experience**, **Testimonial**, **Papers**, **Tools**, **Contact**
-
-Benchmark figures come from `docs/results.md` in the
-[AgentFlight](https://github.com/Vaibhavee89/AgentFlight) repository.
+Intro, Experience, Projects, Publications, About, Recommendation and Contact.
+Content lives in the matching file under `src/components`.
 
 ## Develop
 
@@ -57,13 +50,12 @@ Deployment is handled by Appwrite Sites. Configuration lives in
 
 ```
 src/
-  components/    # Section components (Hero, AgentFlight, Projects, …)
-  hooks/         # Scroll reveal
+  components/    # Section components (Hero, Experience, Projects, …)
   routes/        # TanStack Router file-based routes
   styles.css     # All site styles (single sheet, layered breakpoints)
   router.ts
 public/
-  assets/        # Portrait, project screenshots and video
+  assets/        # Portrait, project screenshots
 docs/
   screenshot.png # README hero shot
 ```

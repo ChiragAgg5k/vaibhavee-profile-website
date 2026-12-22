@@ -1,19 +1,16 @@
 export function Testimonial() {
   return (
-    <section className="testimonial" id="testimonial">
-      <div className="testimonial-name" data-field="navy">
-        <h2 className="head" data-reveal>
-          Ketan Velip
-        </h2>
-        <p data-reveal>Lead AI Engineer at Scopely, April 2026</p>
-      </div>
-      <blockquote data-field="dusk" data-reveal>
-        <p>
-          “She could grasp new concepts and apply them with minimal
+    <section className="section split" id="recommendation">
+      <h2>Recommendation</h2>
+      <figure className="prose">
+        <blockquote className="lead">
+          “From day one, she brought genuine curiosity and a strong willingness
+          to learn. She could grasp new concepts and apply them with minimal
           hand-holding. I’d enthusiastically recommend her to any team looking
           for a driven, passionate engineer.”
-        </p>
-      </blockquote>
+        </blockquote>
+        <figcaption>Ketan Velip, Lead AI Engineer at Scopely</figcaption>
+      </figure>
     </section>
   )
 }

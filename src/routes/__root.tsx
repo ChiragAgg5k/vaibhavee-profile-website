@@ -12,7 +12,7 @@ const umamiWebsiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID
 const siteUrl = 'https://vaibhaveesingh.com/'
 const siteTitle = 'Vaibhavee Singh — AI Engineer Portfolio'
 const siteDescription =
-  'Vaibhavee Singh is an AI engineer working on LLM systems that hold up in production. Previously at Blinkit and Scopely, published with IEEE.'
+  'Vaibhavee Singh is an AI engineer building agents, MCP integrations and the data and backend systems behind them. Most recently at Blinkit and Scopely.'
 const previewImage = `${siteUrl}assets/vaibhavee.jpeg`
 const personSchema = {
   '@context': 'https://schema.org',
@@ -48,7 +48,7 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width,initial-scale=1' },
       { title: siteTitle },
       { name: 'description', content: siteDescription },
-      { name: 'theme-color', content: '#f9a3c0' },
+      { name: 'theme-color', content: '#96c6ee' },
       { name: 'robots', content: 'index,follow' },
       { name: 'author', content: 'Vaibhavee Singh' },
       {
@@ -82,15 +82,11 @@ export const Route = createRootRoute({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;900&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap',
       },
       { rel: 'stylesheet', href: appCss },
     ],
     scripts: [
-      {
-        // Hidden entrance states only apply once scripts are known to run.
-        children: `document.documentElement.classList.add('js')`,
-      },
       {
         type: 'application/ld+json',
         children: JSON.stringify(personSchema),
@@ -112,7 +108,7 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
