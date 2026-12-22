@@ -134,7 +134,9 @@ export function Projects() {
       <ul className="projects">
         {PROJECTS.map((project) => (
           <li key={project.name}>
-            <img {...project.image} loading="lazy" />
+            <div className="frame">
+              <img {...project.image} loading="lazy" />
+            </div>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
             <p className="meta">{project.stack}</p>

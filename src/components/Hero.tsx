@@ -3,6 +3,11 @@ export function Hero() {
     <header className="hero" id="top">
       <div className="clouds clouds-far" aria-hidden="true" />
       <div className="clouds" aria-hidden="true" />
+      <div className="birds" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
       <div className="valley" aria-hidden="true" />
       <div className="page hero-content">
         <nav className="nav" aria-label="Main">

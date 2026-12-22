@@ -159,6 +159,32 @@ a {
   background-image: url('/assets/scene/clouds-far.webp');
   background-position: left top;
 }
+.birds {
+  --pixel: calc(var(--scene) / 480);
+  position: absolute;
+  top: calc(100% - var(--scene) * 0.3);
+  left: 0;
+  width: calc(var(--pixel) * 50);
+  height: calc(var(--pixel) * 20);
+  transform: translateX(calc(var(--scene) * 0.62));
+}
+.birds span {
+  position: absolute;
+  width: calc(var(--pixel) * 9);
+  aspect-ratio: 9 / 5;
+  background: url('/assets/scene/bird.webp') left top / 200% 100%;
+  image-rendering: pixelated;
+}
+.birds span:nth-child(2) {
+  top: 40%;
+  left: 35%;
+  animation-delay: -0.3s;
+}
+.birds span:nth-child(3) {
+  top: 15%;
+  left: 72%;
+  animation-delay: -0.55s;
+}
 .hero-content {
   position: relative;
 }
@@ -196,7 +222,12 @@ a {
   background: var(--accent);
   color: var(--ground);
   text-decoration: none;
-  transition: background-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    scale 150ms ease;
+}
+.button:active {
+  scale: 0.97;
 }
 .section {
   padding-top: var(--section);
@@ -243,10 +274,13 @@ a {
   gap: 3.5rem var(--gutter);
   margin-top: 2rem;
 }
-.projects img {
-  aspect-ratio: 16 / 10;
+.frame {
+  overflow: clip;
   margin-bottom: 1.25rem;
   background: var(--surface);
+}
+.projects img {
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top left;
 }
@@ -351,12 +385,119 @@ footer.section {
 }
 @media (max-width: 48rem) {
   .hero {
-    min-height: max(100svh, calc(var(--scene) * 0.27 + 35rem));
+    min-height: max(100svh, calc(var(--scene) * 0.27 + 37rem));
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .clouds {
+    animation: sway 24s ease-in-out infinite alternate;
+  }
   .clouds-far {
-    animation: drift 420s linear infinite;
+    animation: drift 150s linear infinite;
+  }
+  .birds {
+    animation: fly 45s linear infinite;
+    animation-delay: -20s;
+  }
+  .birds span {
+    animation-name: flap;
+    animation-duration: 0.9s;
+    animation-timing-function: steps(1);
+    animation-iteration-count: infinite;
+  }
+  .nav,
+  .hero h1,
+  .hero .lead,
+  .hero .actions {
+    animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .hero h1 {
+    animation-delay: 80ms;
+  }
+  .hero .lead {
+    animation-delay: 180ms;
+  }
+  .hero .actions {
+    animation-delay: 280ms;
+  }
+  .frame img {
+    transition: scale 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @supports (animation-timeline: view()) {
+    .valley {
+      animation: sink linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100svh;
+    }
+    .section h2,
+    .entries > article,
+    .prose,
+    .about-side img,
+    .projects > li,
+    .photos figure,
+    .extras {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0 entry 11rem;
+    }
+    .projects > li:nth-child(even),
+    .photos figure:nth-child(3n + 2) {
+      animation-range: entry 3rem entry 14rem;
+    }
+    .photos figure:nth-child(3n) {
+      animation-range: entry 6rem entry 17rem;
+    }
+    .frame img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0 cover 45%;
+    }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .projects > li:hover .frame img {
+    scale: 1.04;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+@keyframes sink {
+  to {
+    transform: translate(-50%, 22%);
+  }
+}
+@keyframes sway {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+@keyframes fly {
+  from {
+    transform: translateX(calc(var(--pixel) * -60));
+  }
+  to {
+    transform: translateX(calc(var(--scene) * 1.05));
+  }
+}
+@keyframes flap {
+  50% {
+    background-position: right top;
   }
 }
 @keyframes drift {
