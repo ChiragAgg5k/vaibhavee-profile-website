@@ -1,3 +1,5 @@
+import { Link } from '@tanstack/react-router'
+
 export function Contact() {
   return (
     <footer className="section split" id="contact">
@@ -50,7 +52,7 @@ export function Contact() {
           >
             CC BY 4.0
           </a>
-          .
+          . <Link to="/privacy">Privacy</Link>
         </p>
       </div>
     </footer>

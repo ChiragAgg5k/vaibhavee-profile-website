@@ -16,7 +16,9 @@ Personal portfolio site for Vaibhavee Singh (AI engineer).
 ## Sections
 
 Intro, Experience, Projects, Publications, About, Recommendation and Contact.
-Content lives in the matching file under `src/components`.
+Experience, projects and publications live in `src/content`; the build turns the
+same data into `llms.txt` and `index.md` for agents. Other copy lives in the
+matching file under `src/components`.
 
 ## Develop
 
@@ -50,6 +52,7 @@ Deployment is handled by Appwrite Sites. Configuration lives in
 
 ```
 src/
+  content/       # Profile data and its Markdown versions
   components/    # Section components (Hero, Experience, Projects, …)
   routes/        # TanStack Router file-based routes
   styles.css     # All site styles (single sheet, layered breakpoints)

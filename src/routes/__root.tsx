@@ -7,11 +7,11 @@ import {
 } from '@tanstack/react-router'
 import appCss from '../styles.css?url'
 import { NotFound } from '../components/NotFound'
+import { PROFILE } from '../content/profile'
 
-const siteUrl = 'https://vaibhaveesingh.com/'
+const siteUrl = PROFILE.url
 const siteTitle = 'Vaibhavee Singh, AI engineer'
-const siteDescription =
-  'Vaibhavee Singh is an AI engineer building agents, MCP integrations and the data and backend systems behind them. Most recently at Blinkit and Scopely.'
+const siteDescription = PROFILE.summary
 const portrait = `${siteUrl}assets/vaibhavee.jpeg`
 const previewImage = `${siteUrl}assets/social-card.jpg`
 const previewAlt =
@@ -79,7 +79,7 @@ export const Route = createRootRoute({
       { name: 'twitter:image:alt', content: previewAlt },
     ],
     links: [
-      { rel: 'canonical', href: siteUrl },
+      { rel: 'ard', href: '/.well-known/ard.json' },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

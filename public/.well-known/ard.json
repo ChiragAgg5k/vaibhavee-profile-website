@@ -1,0 +1,40 @@
+{
+  "host": {
+    "displayName": "Vaibhavee Singh",
+    "documentationUrl": "https://vaibhaveesingh.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:vaibhaveesingh.com:portfolio:site",
+      "displayName": "Vaibhavee Singh portfolio",
+      "type": "text/html",
+      "url": "https://vaibhaveesingh.com/",
+      "description": "Portfolio of an AI engineer. The page registers WebMCP tools for experience and projects.",
+      "tags": [
+        "portfolio",
+        "webmcp"
+      ]
+    },
+    {
+      "identifier": "urn:air:vaibhaveesingh.com:profile:document",
+      "displayName": "Vaibhavee Singh profile",
+      "type": "text/markdown",
+      "url": "https://vaibhaveesingh.com/index.md",
+      "description": "Experience, projects, publications and contact details in Markdown.",
+      "tags": [
+        "profile",
+        "resume"
+      ]
+    },
+    {
+      "identifier": "urn:air:vaibhaveesingh.com:guide:document",
+      "displayName": "Guide for agents",
+      "type": "text/plain",
+      "url": "https://vaibhaveesingh.com/llms.txt",
+      "description": "When to use this site and where each part lives.",
+      "tags": [
+        "llms-txt"
+      ]
+    }
+  ]
+}
