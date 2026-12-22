@@ -301,6 +301,10 @@ body.ink .theme-toggle .tt-moon {
   max-width: 360px;
 }
 
+.portrait-wrap picture {
+  display: block;
+}
+
 .portrait {
   width: 100%;
   aspect-ratio: 4/5;
@@ -530,7 +534,7 @@ section {
 
 .work-row .logo {
   height: 40px;
-  width: auto;
+  width: 40px;
   max-width: 56px;
   object-fit: contain;
   flex-shrink: 0;
@@ -729,6 +733,14 @@ body.ink .work-row:hover .logo.logo-whitebg {
   background: rgba(255, 255, 255, 0.7);
   border-color: var(--ink);
   transform: translateY(-2px);
+}
+
+.proj.is-static {
+  cursor: default;
+}
+
+.proj.is-static:hover {
+  transform: none;
 }
 
 /* Flag card is theme-adaptive in LIGHT mode: paper-toned with a thick ink

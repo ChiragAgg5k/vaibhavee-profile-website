@@ -73,11 +73,17 @@ export function Masthead() {
 
         <div className="portrait-wrap">
           <div className="portrait-tag">Fig. 01</div>
-          <img
-            className="portrait"
-            src="/assets/vaibhavee.jpeg"
-            alt="Vaibhavee Singh"
-          />
+          <picture>
+            <source srcSet="/assets/vaibhavee.webp" type="image/webp" />
+            <img
+              className="portrait"
+              src="/assets/vaibhavee.jpeg"
+              alt="Vaibhavee Singh"
+              width="400"
+              height="400"
+              fetchPriority="high"
+            />
+          </picture>
           <div className="portrait-frame" />
           <div className="portrait-caption">she/her</div>
         </div>

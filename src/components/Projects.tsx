@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 type Cat = 'all' | 'flagship' | 'ai' | 'sec' | 'other'
 
 type Project = {
-  href: string
+  href?: string
   external?: boolean
   cats: Array<Exclude<Cat, 'all'>>
   kicker: string
@@ -103,7 +103,6 @@ const PROJECTS: Array<Project> = [
     span: 'span-6',
   },
   {
-    href: '#',
     cats: ['sec'],
     kicker: 'Cloud',
     title: 'AWS Security Monitor',
@@ -234,16 +233,18 @@ export function Projects() {
           const match = active === 'all' || p.cats.includes(active as never)
           const className = [
             'proj',
+            !p.href ? 'is-static' : null,
             p.span === 'flag' ? 'flag' : null,
             p.span && p.span !== 'flag' ? p.span : null,
           ]
             .filter(Boolean)
             .join(' ')
+          const Tag = p.href ? 'a' : 'article'
           return (
-            <a
+            <Tag
               key={`${p.title}-${p.index}`}
               className={className}
-              href={p.href}
+              href={p.href ?? undefined}
               target={p.external ? '_blank' : undefined}
               rel={p.external ? 'noreferrer' : undefined}
               data-cat={p.cats.join(' ')}
@@ -295,7 +296,7 @@ export function Projects() {
                   </div>
                 </>
               )}
-            </a>
+            </Tag>
           )
         })}
       </div>

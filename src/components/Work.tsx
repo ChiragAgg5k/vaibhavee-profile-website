@@ -9,7 +9,7 @@ type WorkItem = {
   active?: boolean
   detail: string
   stack?: Array<string>
-  logo?: { src: string; alt: string; whiteBg?: boolean }
+  logo?: { src: string; webp: string; alt: string; whiteBg?: boolean }
 }
 
 const WORK: Array<WorkItem> = [
@@ -23,7 +23,11 @@ const WORK: Array<WorkItem> = [
     detail:
       "Platform work at a quick-commerce operation where every minute of downtime is someone's missing groceries — learning what \"operational\" actually means at that kind of scale.",
     stack: ['Kafka', 'FastAPI', 'Golang', 'SQL'],
-    logo: { src: '/assets/blinkit.png', alt: 'Blinkit' },
+    logo: {
+      src: '/assets/blinkit.png',
+      webp: '/assets/blinkit-64.webp',
+      alt: 'Blinkit',
+    },
   },
   {
     year: '2025 — 2026',
@@ -41,7 +45,12 @@ const WORK: Array<WorkItem> = [
       'Evals',
       'LLM orchestration',
     ],
-    logo: { src: '/assets/scopely.jpg', alt: 'Scopely', whiteBg: true },
+    logo: {
+      src: '/assets/scopely.jpg',
+      webp: '/assets/scopely-64.webp',
+      alt: 'Scopely',
+      whiteBg: true,
+    },
   },
   {
     year: '2025',
@@ -118,13 +127,18 @@ export function Work() {
             >
               <div className="year">
                 {row.logo ? (
-                  <img
-                    className={`logo${row.logo.whiteBg ? ' logo-whitebg' : ''}`}
-                    src={row.logo.src}
-                    alt={row.logo.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <picture>
+                    <source srcSet={row.logo.webp} type="image/webp" />
+                    <img
+                      className={`logo${row.logo.whiteBg ? ' logo-whitebg' : ''}`}
+                      src={row.logo.src}
+                      alt={row.logo.alt}
+                      width="64"
+                      height="64"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 ) : null}
                 <span>{row.year}</span>
               </div>
