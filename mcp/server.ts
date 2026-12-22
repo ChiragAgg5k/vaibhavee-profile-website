@@ -11,6 +11,7 @@ export const create = (): McpServer => {
       title: CARD.title,
       version: CARD.version,
       websiteUrl: CARD.websiteUrl,
+      icons: CARD.icons,
     },
     {
       instructions: `Read-only facts about ${PROFILE.name}, ${PROFILE.title}. Start with get_profile for availability and contact links, then list_experience for past roles or search_projects for work with a given technology. To get in touch, use the email address in the profile.`,

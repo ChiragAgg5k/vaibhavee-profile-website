@@ -9,6 +9,13 @@ export const CARD = {
     'Read the experience, projects and publications of Vaibhavee Singh, AI engineer.',
   version: '1.0.0',
   websiteUrl: PROFILE.url,
+  icons: [
+    {
+      src: `${PROFILE.url}apple-touch-icon.png`,
+      mimeType: 'image/png',
+      sizes: ['180x180'],
+    },
+  ],
   remotes: [
     {
       type: 'streamable-http',
