@@ -1,7 +1,9 @@
+import { ENDPOINT } from './card'
 import { PAPERS } from './papers'
 import { PROFILE } from './profile'
 import { EXTRAS, PROJECTS } from './projects'
 import { ROLES } from './roles'
+import { TOOLS } from './tools'
 
 const link = (name: string, href?: string): string =>
   href ? `[${name}](${href})` : name
@@ -21,7 +23,11 @@ ${PROFILE.availability}
 
 - Checking whether ${PROFILE.name} fits an AI engineering, ML research or software role: read the full profile below.
 - Finding work on agents, MCP connectors, LLM evaluation or data platforms: see the projects.
-- Getting in touch about a role or project: send an email. There is no form, account or public API.
+- Getting in touch about a role or project: send an email. There is no form or account.
+
+## MCP server
+
+Connect to ${ENDPOINT} over Streamable HTTP. It is read-only and needs no sign-in. Tools: ${TOOLS.map((tool) => tool.name).join(', ')}.
 
 Browsers with WebMCP can call get_profile, list_experience, search_projects and show_section on the homepage.
 

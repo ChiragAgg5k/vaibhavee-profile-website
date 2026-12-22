@@ -48,11 +48,22 @@ Deployment is handled by Appwrite Sites. Configuration lives in
 - Build: `npm run build`
 - Output: `./dist/client`
 
+### MCP server
+
+`mcp/` is a read-only MCP server built from the same `src/content` data and run
+as the Appwrite Function `vaibhavee-mcp`. Redeploy it whenever that data changes:
+
+```sh
+bun run build:mcp
+appwrite functions create-deployment --function-id vaibhavee-mcp --code dist/mcp --activate
+```
+
 ## Project layout
 
 ```
+mcp/             # MCP server for AI assistants
 src/
-  content/       # Profile data and its Markdown versions
+  content/       # Profile data, agent tools and Markdown versions
   components/    # Section components (Hero, Experience, Projects, …)
   routes/        # TanStack Router file-based routes
   styles.css     # All site styles (single sheet, layered breakpoints)

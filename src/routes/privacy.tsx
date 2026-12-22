@@ -39,6 +39,12 @@ function Privacy() {
         Visits are kept for 180 days. If Do Not Track is on in your browser,
         nothing is recorded.
       </p>
+      <h2>AI assistants</h2>
+      <p>
+        Assistants can read this portfolio through a public MCP server hosted on
+        Appwrite. Its log keeps the time, the result and the name of the
+        connecting app, but not what was asked.
+      </p>
       <h2>Other services</h2>
       <p>
         Appwrite hosts the site, and the typeface loads from Google Fonts. Both

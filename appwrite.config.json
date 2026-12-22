@@ -2,6 +2,28 @@
     "projectId": "chirag-project-prod",
     "projectName": "Main Project",
     "endpoint": "https://sgp.cloud.appwrite.io/v1",
+    "functions": [
+        {
+            "$id": "vaibhavee-mcp",
+            "execute": [
+                "any"
+            ],
+            "name": "Vaibhavee MCP",
+            "enabled": true,
+            "logging": true,
+            "runtime": "node-22",
+            "scopes": [],
+            "events": [],
+            "schedule": "",
+            "timeout": 15,
+            "entrypoint": "main.js",
+            "commands": "",
+            "path": "dist/mcp",
+            "buildSpecification": "s-2vcpu-2gb",
+            "runtimeSpecification": "s-0.5vcpu-512mb",
+            "deploymentRetention": 5
+        }
+    ],
     "sites": [
         {
             "$id": "vaibhavee-singh-profile-website",

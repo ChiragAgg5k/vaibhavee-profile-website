@@ -1,10 +1,7 @@
 import { useEffect } from 'react'
-import { PAPERS } from '../content/papers'
-import { PROFILE } from '../content/profile'
-import { PROJECTS } from '../content/projects'
-import { ROLES } from '../content/roles'
+import { TOOLS } from '../content/tools'
 
-type Tool = {
+type PageTool = {
   name: string
   title: string
   description: string
@@ -14,7 +11,7 @@ type Tool = {
 }
 
 type ModelContext = {
-  registerTool: (tool: Tool, options: { signal: AbortSignal }) => unknown
+  registerTool: (tool: PageTool, options: { signal: AbortSignal }) => unknown
 }
 
 declare global {
@@ -35,68 +32,15 @@ const SECTIONS = [
   'contact',
 ]
 
-const TOOLS: Array<Tool> = [
-  {
-    name: 'get_profile',
-    title: 'Get profile',
-    description:
-      'Get a summary of Vaibhavee Singh: current availability, education, publications, résumé and contact links. Use it first when assessing fit for a role.',
-    inputSchema: {
-      type: 'object',
-      properties: {},
-      additionalProperties: false,
-    },
+const PAGE_TOOLS: Array<PageTool> = [
+  ...TOOLS.map(({ name, title, description, inputSchema, execute }) => ({
+    name,
+    title,
+    description,
+    inputSchema,
     annotations: { readOnlyHint: true },
-    execute: async () => ({ ...PROFILE, publications: PAPERS }),
-  },
-  {
-    name: 'list_experience',
-    title: 'List experience',
-    description:
-      'List every role with its organisation, dates, achievements and technologies, newest first.',
-    inputSchema: {
-      type: 'object',
-      properties: {},
-      additionalProperties: false,
-    },
-    annotations: { readOnlyHint: true },
-    execute: async () => ({ roles: ROLES }),
-  },
-  {
-    name: 'search_projects',
-    title: 'Search projects',
-    description:
-      'Find projects whose name, description or stack contains a word, such as "Python" or "agent". Returns every project when no query is given.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        query: {
-          type: 'string',
-          description: 'A word or phrase to match, ignoring case',
-        },
-      },
-      additionalProperties: false,
-    },
-    annotations: { readOnlyHint: true },
-    execute: async (input) => {
-      const query = String(input.query ?? '')
-        .trim()
-        .toLowerCase()
-      const projects = PROJECTS.map(({ name, description, stack, href }) => ({
-        name,
-        description,
-        stack,
-        href,
-      }))
-      return {
-        projects: projects.filter((project) =>
-          `${project.name} ${project.description} ${project.stack}`
-            .toLowerCase()
-            .includes(query),
-        ),
-      }
-    },
-  },
+    execute: async (input: Record<string, unknown>) => execute(input),
+  })),
   {
     name: 'show_section',
     title: 'Show section',
@@ -131,7 +75,7 @@ export function AgentTools() {
       return
     }
     const controller = new AbortController()
-    for (const tool of TOOLS) {
+    for (const tool of PAGE_TOOLS) {
       context.registerTool(tool, { signal: controller.signal })
     }
     return () => controller.abort()
