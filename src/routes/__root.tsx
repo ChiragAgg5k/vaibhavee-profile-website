@@ -10,16 +10,19 @@ import { NotFound } from '../components/NotFound'
 
 const umamiWebsiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID
 const siteUrl = 'https://vaibhaveesingh.com/'
-const siteTitle = 'Vaibhavee Singh — AI Engineer Portfolio'
+const siteTitle = 'Vaibhavee Singh, AI engineer'
 const siteDescription =
   'Vaibhavee Singh is an AI engineer building agents, MCP integrations and the data and backend systems behind them. Most recently at Blinkit and Scopely.'
-const previewImage = `${siteUrl}assets/vaibhavee.jpeg`
+const portrait = `${siteUrl}assets/vaibhavee.jpeg`
+const previewImage = `${siteUrl}assets/social-card.jpg`
+const previewAlt =
+  'Vaibhavee Singh, AI engineer, above a pixel-art view of Patratu Valley'
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Vaibhavee Singh',
   url: siteUrl,
-  image: previewImage,
+  image: portrait,
   jobTitle: 'AI Engineer',
   description: siteDescription,
   email: 'mailto:vaibhaveesingh89@gmail.com',
@@ -60,20 +63,26 @@ export const Route = createRootRoute({
       { property: 'og:site_name', content: 'Vaibhavee Singh' },
       { property: 'og:title', content: siteTitle },
       { property: 'og:description', content: siteDescription },
+      { property: 'og:locale', content: 'en_IN' },
       { property: 'og:url', content: siteUrl },
       { property: 'og:image', content: previewImage },
-      { property: 'og:image:alt', content: 'Portrait of Vaibhavee Singh' },
+      { property: 'og:image:type', content: 'image/jpeg' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: previewAlt },
       { property: 'profile:first_name', content: 'Vaibhavee' },
       { property: 'profile:last_name', content: 'Singh' },
-      { name: 'twitter:card', content: 'summary' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:creator', content: '@VaibhaveeSingh3' },
       { name: 'twitter:title', content: siteTitle },
       { name: 'twitter:description', content: siteDescription },
       { name: 'twitter:image', content: previewImage },
-      { name: 'twitter:image:alt', content: 'Portrait of Vaibhavee Singh' },
+      { name: 'twitter:image:alt', content: previewAlt },
     ],
     links: [
       { rel: 'canonical', href: siteUrl },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
         rel: 'preconnect',
